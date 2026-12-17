@@ -4,34 +4,31 @@
 
 This repository demonstrates how to integrate the [@plutoxyz/web-proofs](https://www.npmjs.com/package/@plutoxyz/web-proofs) library in both vanilla JavaScript and React applications.
 
-ℹ️ The default option for generating Web Proofs is to use the Pluto-hosted notary. Developers do not need to set up the [prover](https://github.com/pluto/web-prover) or host it themselves, unless they explicitly want to self-host this infrastructure or build custom infrastructure. For more information, see the detailed documentation here [docs.pluto.xyz/getting-started/example-github-repo](https://docs.pluto.xyz/getting-started/example-github-repo).
+## What the examples prove
 
+All four examples prove your Reddit account's **total karma** by default. They use the value Reddit returns, with no minimum score.
+
+The SDK gets its instructions from the JSON file at `manifestUrl`. The examples point to the [Reddit karma manifest](https://github.com/pluto/attest-integrations/blob/main/integrations/reddit-user-karma/manifest.dev.json) in Pluto's `attest-integrations` repository. The `request` section describes the Reddit query. The path in `response.body.json` selects `data.redditorInfoByName.karma.total` from the response.
 
 ## Quick Start
 
-1. Install dependencies
+For the iOS flow, install the **Pluto mobile app** on your iPhone before generating a proof. You'll need access to your Reddit account. The examples use Pluto's hosted notary by default, so you can skip setting up a local [web prover](https://github.com/pluto/web-prover).
 
-```bash
-npm install
-```
+Run `npm install` at the repository root, then choose **one** command and open the local URL printed by Vite (usually `http://localhost:5173/`).
 
-2. Run examples
+| Example | Vanilla JavaScript | React |
+| --- | --- | --- |
+| Basic | `npm run vanilla` | `npm run react` |
+| With configuration controls | `npm run vanilla:advanced` | `npm run react:advanced` |
 
-Basic examples:
+1. If the demo shows a QR code on your computer, scan it with your iPhone. In an iPhone browser, tap **Open Pluto App**.
+2. Follow the prompts in Pluto to generate the Reddit proof. When the SDK calls `onSuccess`, the example displays **Verify Proof**. You can stop here if you only want to generate the proof.
 
-```bash
-npm run vanilla # Basic vanilla JavaScript example
-npm run react # Basic React example
-```
+**Optional on-chain verification.** The [Verify Proof handler](examples/onchain.js) asks your browser wallet to submit a transaction on Base Sepolia. Review the proof data before submitting it to this public testnet. It includes the manifest hash.
 
-Advanced examples with configuration UI:
+### Try another manifest
 
-```bash
-npm run vanilla:advanced # Advanced vanilla JavaScript example
-npm run react:advanced # Advanced React example
-```
-
-Navigate to `http://localhost:5173/` in your browser.
+Both advanced examples let you change **Manifest URL** without editing code. Review the manifest's request and response fields first, then paste the raw JSON URL into the field. For a manifest hosted on GitHub, open **Raw** and copy that URL. In [vanilla JavaScript](examples/vanilla-js/advanced/index.js), click **Update Configuration**. In [React](examples/react/advanced/App.jsx), the field updates the configuration as you type.
 
 ## Basic Examples
 
@@ -55,7 +52,7 @@ Demonstrate minimal setup required to integrate web-proofs:
 
 Show full capabilities with:
 
-- Configurable prover mode (Origo/TLSN)
+- Configurable prover mode (TEE/Origo)
 - Device mode selection (iOS/Chrome Extension)
 - QR code size adjustment
 - Error handling options
